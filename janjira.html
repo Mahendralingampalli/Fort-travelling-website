@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janjira Fort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="home.html#forts">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        
+        <div class="content">
+            <div class="slideshow-container">
+                <img id="slider-image" src="photos/Janjira fort p1.jpg" alt="Fort Image">
+            </div>
+            
+            <div class="info">
+                <h2>Janjira Fort</h2>
+                <p>Janjira Fort is a famous marine fort located off the coast of Maharashtra, known for being unconquered despite multiple attempts.</p>
+                <p>The fort is surrounded by the Arabian Sea and has a rich history of naval battles.</p>
+                <li><strong>🛡️ Historical Importance:</strong> One of the strongest marine forts in India.</li>
+                <li><strong>⛵ Boat Ride:</strong> Accessible only by boat from Murud.</li>
+                <li><strong>🌊 Best Season to Visit:</strong> October to March for pleasant weather.</li>
+                <li><strong>State:</strong> Maharashtra, India</li>
+                <li><strong>District:</strong> Raigad</li>
+                <li><strong>Nearest City:</strong> Murud</li>
+                <li><strong>Elevation:</strong> Sea Level</li>
+                <li><strong>Travel Duration (One Way):</strong> ⏳ 30-45 min by boat</li>
+
+                <div class="buttons">
+                    <button class="visit-btn" onclick="openGoogleMaps()">  <i class="fa-solid fa-location-crosshairs"></i>  Visit Now  </button>
+                    <button class="know-more-btn" onclick="openWikipedia()">  View More <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-container">
+            <div class="review-card">
+                <img src="photos/user.jpg" alt="User 1">
+                <h3>Mohit</h3>
+                <div class="stars">★★★★★</div>
+                <p>Amazing fort in the middle of the sea! A must-visit for history lovers.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user1.jpg" alt="User 2">
+                <h3>Siddhant</h3>
+                <div class="stars">★★★★☆</div>
+                <p>The boat ride to the fort is a great experience. The fort itself is mesmerizing.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 4">
+                <h3>Dnyandip</h3>
+                <div class="stars">★★★★☆</div>
+                <p>Well-preserved and full of history. The sea view from the fort is stunning.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user4.jpg" alt="User 5">
+                <h3>Shubham</h3>    
+                <div class="stars">★★★★★</div>
+                <p>The fort remains unconquered in history! A must-see for everyone.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user2.jpg" alt="User 7">
+                <h3>Radhika</h3>
+                <div class="stars">★★★★★</div>
+                <p>The fort is surrounded by water, making it one of the most unique forts in Maharashtra.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 8">
+                <h3>Arti</h3>
+                <div class="stars">★★★★★</div>
+                <p>The journey by boat and exploring the fort was an unforgettable experience.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const images = [
+                "photos/Janjira fort p1.jpg",
+                "photos/Janjira fort p2.jpg",
+                "photos/Janjira fort p3.jpg",
+                "photos/Janjira fort p4.jpg",
+                "photos/Janjira fort p5.jpg",
+                "photos/Janjira fort p6.jpg"
+            ];
+
+            let currentIndex = 0;
+            const imgElement = document.getElementById("slider-image");
+
+            if (!imgElement) {
+                console.error("Image element with ID 'slider-image' not found.");
+                return;
+            }
+
+            images.forEach((src) => {
+                const img = new Image();
+                img.src = src;
+            });
+
+            function changeImage() {
+                imgElement.style.transition = "opacity 1s ease-in-out";  
+                imgElement.style.opacity = 0;  
+
+                setTimeout(() => {
+                    currentIndex = (currentIndex + 1) % images.length; 
+                    imgElement.src = images[currentIndex];  
+                    imgElement.style.opacity = 1;  
+                }, 1000);  
+            }
+
+            setInterval(changeImage, 5000);
+        });
+
+        function openGoogleMaps() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    const destination = "18.2969,72.9675";  
+                    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destination}&travelmode=driving`;
+                    window.location.href = googleMapsUrl; 
+                }, function (error) {
+                    alert("Location access denied. Please enable GPS and try again.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function openWikipedia() {
+            window.location.href = "https://en.wikipedia.org/wiki/Murud-Janjira";
+        }
+    </script>
+</body>
+</html>

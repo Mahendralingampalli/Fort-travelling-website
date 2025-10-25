@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratangad Fort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="home.html#forts">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        
+        <div class="content">
+            <div class="slideshow-container">
+                <img id="slider-image" src="photos/Ratangad fort p1.jpg" alt="Fort Image">
+            </div>
+            
+            <div class="info">
+                <h2>Ratangad Fort</h2>
+                <p>Ratangad Fort is an ancient fort in the Western Ghats, offering a spectacular view of the surrounding Sahyadri ranges.</p>
+                <p>The fort is popular for trekking and is known for its natural rock formations and historical significance.</p>
+                <li><strong>🛡️ Historical Importance:</strong> The fort dates back to the era of the Marathas.</li>
+                <li><strong>🏕️ Trekking & Scenic Views:</strong> A thrilling trek with mesmerizing landscapes.</li>
+                <li><strong>🍃 Best Season to Visit:</strong> Monsoon and winter months (June - February).</li>
+                <li><strong>State:</strong> Maharashtra, India</li>
+                <li><strong>District:</strong> Ahmednagar</li>
+                <li><strong>Nearest City:</strong> Bhandardara</li>
+                <li><strong>Mountain Range:</strong> Sahyadri Hills</li>
+                <li><strong>Elevation:</strong> 1,297 meters (4,255 feet)</li>
+                <li><strong>Trek Duration (One Way):</strong> ⏳ 2–3 hours</li>
+                <li><strong>Total Time (Up & Down):</strong> ⏳ 5–6 hours</li>
+
+                <div class="buttons">
+                    <button class="visit-btn" onclick="openGoogleMaps()">  <i class="fa-solid fa-location-crosshairs"></i>  Visit Now  </button>
+                    <button class="know-more-btn" onclick="openWikipedia()">  View More <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-container">
+            <div class="review-card">
+                <img src="photos/user.jpg" alt="User 1">
+                <h3>Mohit</h3>
+                <div class="stars">★★★★★</div>
+                <p>Ratangad Fort offers an adventurous trek and breathtaking views of Bhandardara!</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user1.jpg" alt="User 2">
+                <h3>Siddhant</h3>
+                <div class="stars">★★★★☆</div>
+                <p>The fort has a unique structure and a thrilling trek.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 4">
+                <h3>Dnyandip</h3>
+                <div class="stars">★★★★☆</div>
+                <p>One of the best trekking experiences! The view from the top is mesmerizing.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user4.jpg" alt="User 5">
+                <h3>Radhika</h3>    
+                <div class="stars">★★★★★</div>
+                <p>The rock formations and caves at Ratangad Fort are truly unique.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user2.jpg" alt="User 7">
+                <h3>Rohit</h3>
+                <div class="stars">★★★★★</div>
+                <p>Ratangad is a perfect place for trekkers and nature lovers.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 8">
+                <h3>Aarti</h3>
+                <div class="stars">★★★★★</div>
+                <p>Amazing trekking experience! The famous "Nedhe" hole in the fort is stunning.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const images = [
+                "photos/Ratangad fort p1.jpg",
+                "photos/Ratangad fort p2.jpg",
+                "photos/Ratangad fort p3.jpg",
+                "photos/Ratangad fort p4.jpg",
+                "photos/Ratangad fort p5.jpg",
+                "photos/Ratangad fort p6.jpg"
+            ];
+
+            let currentIndex = 0;
+            const imgElement = document.getElementById("slider-image");
+
+            if (!imgElement) {
+                console.error("Image element with ID 'slider-image' not found.");
+                return;
+            }
+
+            images.forEach((src) => {
+                const img = new Image();
+                img.src = src;
+            });
+
+            function changeImage() {
+                imgElement.style.transition = "opacity 1s ease-in-out";  
+                imgElement.style.opacity = 0;  
+
+                setTimeout(() => {
+                    currentIndex = (currentIndex + 1) % images.length; 
+                    imgElement.src = images[currentIndex];  
+                    imgElement.style.opacity = 1;  
+                }, 1000);  
+            }
+
+            setInterval(changeImage, 5000);
+        });
+
+        function openGoogleMaps() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    const destination = "19.4347,73.7386";  
+                    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destination}&travelmode=driving`;
+                    window.location.href = googleMapsUrl; 
+                }, function (error) {
+                    alert("Location access denied. Please enable GPS and try again.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function openWikipedia() {
+            window.location.href = "https://en.wikipedia.org/wiki/Ratangad";
+        }
+    </script>
+</body>
+</html>

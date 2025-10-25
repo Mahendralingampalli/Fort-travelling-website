@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login1.css">
+</head>
+<body>
+    <div class="container">
+        <section class="login"> <!-- ✅ Changed from div to section -->
+            <form id="loginForm"> 
+                <h1>LOGIN FORM</h1> 
+
+                <label>Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                
+                <label>Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required> 
+                
+                <button type="submit">Submit</button> 
+                
+                <p>Don't have an account? <button type="button" onclick="openSignUp()">Sign Up</button></p>
+                
+                <p id="message"></p>
+            </form> 
+        </section>
+    </div>
+
+    <script> 
+        function openSignUp() { 
+            window.location.href = 'registration1.html';
+        }  
+
+       
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        
+        let username = document.getElementById("username").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let message = document.getElementById("message");
+
+        if (!username || !password) {
+            message.innerText = "Please enter both username and password!";
+            return;
+        }
+
+        try {
+            let response = await fetch("login", {  // ✅ Calls Java Servlet instead of PHP
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+            });
+
+            let result = await response.json();
+            
+            if (result.status === "success") {
+                message.style.color = "green";
+                message.innerText = "Login successful! Redirecting...";
+
+                // ✅ Store user session in localStorage
+                localStorage.setItem("username", username);
+
+                // Redirect to home.html after 2 seconds
+                setTimeout(() => {
+                    window.location.href = "home.html";
+                }, 2000);
+            } else {
+                message.style.color = "red";
+                message.innerText = result.message;
+            }
+        } catch (error) {
+            message.innerText = "Server error. Try again!";
+        }
+    });
+ 
+
+ 
+
+    </script> 
+</body>
+</html>

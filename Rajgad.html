@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajgad Fort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    
+    <div class="container">
+        <a href="home.html#forts">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        
+        
+        <div class="content">
+            <div class="slideshow-container">
+                <img id="slider-image" src="photos/Rajgad fort p2.jpg" alt="Fort Image">
+            </div>
+            
+                <div class="info">
+                    <h2>Rajgad Fort</h2>
+                    <p>Rajgad Fort is one of the most significant forts in Maharashtra, located in the Sahyadri range. It was the first capital of the Maratha Empire under<b> Chhatrapati Shivaji Maharaj.</b></p>
+                    <p>Rajgad Fort, one of the most significant forts in Maharashtra, stands proudly in the Sahyadri mountain range. It served as the <b>first capital of the Maratha Empire under Chhatrapati Shivaji Maharaj </b> nearly 26 years (1645–1670) before shifting to Raigad Fort.</p>
+                    <li><strong>🛡️ Historical Significance:</strong> It played a crucial role in several battles during the Maratha rule.</li>
+                    <li><strong>🏕️ Camping & Stargazing:</strong> Many trekkers camp at the fort to enjoy the stunning sunrise and night sky.</li>
+                    <li><strong>🍃 Monsoon (June – September):</strong> Lush green landscapes, waterfalls, and a refreshing atmosphere. However, trails can be slippery.</li>
+                    <li><strong>🌿 Post-Monsoon (October – February):</strong> Best time! Pleasant weather, clear skies, and breathtaking views of the Sahyadri mountains.</li>
+                    <li><strong>🔥 Summer (March – May):</strong> Hot and dry, making the trek more challenging. Early morning or evening treks are recommended.</li>
+               
+                    <li><strong>State:</strong> Maharashtra, India</li>
+                    <li><strong>District:</strong> Pune</li>
+                    <li><strong>Nearest City:</strong> Pune (60 km away)</li>
+                    <li><strong>Mountain Range:</strong> Sahyadri Hills</li>
+                    <li><strong>Elevation:</strong> 1,376 meters (4,514 feet)</li>
+                    <li><strong>Trek Duration (One Way):</strong> ⏳ 2.5–3 hours</li>
+                    <li><strong>Total Time (Up & Down):</strong> ⏳ 5–6 hours</li>
+
+                    <div class="buttons">
+                        <button class="visit-btn" onclick="openGoogleMaps()">  <i class="fa-solid fa-location-crosshairs"></i>  Visit Now  </button>
+                        <button class="know-more-btn" onclick="openWikipedia()">  View More <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    
+                
+                </div>
+                
+        </div>
+
+        <div class="review-container">
+            <div class="review-card">
+                <img src="photos/user.jpg" alt="User 1">
+                <h3>Mohit</h3>
+                <div class="stars">★★★★★</div>
+                <p>Amazing fort! The view from the top is breathtaking. A must-visit for history lovers.</p>
+            </div>
+    
+            <div class="review-card">
+                <img src=" photos/user1.jpg" alt="User 2">
+                <h3>Siddhant</h3>
+                <div class="stars">★★★★☆</div>
+                <p>Great experience, but the trek was a bit challenging. Worth the effort!</p>
+            </div>
+    
+            <div class="review-card">
+                <img src="photos/user2.jpg" alt="User 3">
+                <h3>Sanket zingu</h3>
+                <div class="stars">★★★★★</div>
+                <p>One of the best forts in Maharashtra. The history behind it is incredible!</p>
+            </div>
+    
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 4">
+                <h3>Dnyandip</h3>
+                <div class="stars">★★★★☆</div>
+                <p>The sunrise view from Rajgad Fort is mesmerizing. Will visit again!</p>
+            </div>
+    
+            <div class="review-card">
+                <img src="photos/user4.jpg" alt="User 5">
+                <h3>Radhika</h3>    
+                <div class="stars">★★★★★</div>
+                <p>Beautiful place with a rich history. A great trek for adventure lovers.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+    const backButton = document.querySelector("a[href='home.html#forts']");
+    
+    if (backButton) {
+        backButton.addEventListener("click", function (event) {
+            event.preventDefault(); // Prevent default link behavior
+            window.location.href = "home.html#forts"; // Navigate within the same tab
+        });
+    }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const images = [
+        "photos/Rajgad fort p2.jpg",
+        "photos/Rajgad p1.jpg",
+        "photos/Rajgad p2.jpg",
+        "photos/Rajgad p3.jpg",
+        "photos/Rajgad p4.jpg",
+        "photos/Rajgad p5.jpg",
+        "photos/Rajgad p6.jpg"
+    ];
+
+    let currentIndex = 0;
+    const imgElement = document.getElementById("slider-image");
+
+    if (!imgElement) {
+        console.error("Image element with ID 'slider-image' not found.");
+        return;
+    }
+
+    // Preload images to avoid flickering
+    images.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+    });
+
+    function changeImage() {
+        imgElement.style.transition = "opacity 1s ease-in-out";  
+        imgElement.style.opacity = 0;  
+
+        setTimeout(() => {
+            currentIndex = (currentIndex + 1) % images.length; 
+            imgElement.src = images[currentIndex];  
+            imgElement.style.opacity = 1;  
+        }, 1000);  
+    }
+
+     
+    setInterval(changeImage, 5000);
+}); 
+
+
+
+
+
+
+function openGoogleMaps() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    const destination = "18.2461,73.6766 ";  
+                    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destination}&travelmode=driving`;
+                    window.location.href = googleMapsUrl; 
+                }, function (error) {
+                    alert("Location access denied. Please enable GPS and try again.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+
+function openWikipedia() {
+    // Open Wikipedia in the same tab
+    window.location.href = "https://en.wikipedia.org/wiki/Rajgad_Fort";
+}
+
+    </script>
+</body>
+</html>

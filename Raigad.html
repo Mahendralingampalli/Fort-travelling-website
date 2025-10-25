@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raigad Fort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="home.html#forts">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        
+        <div class="content">
+            <div class="slideshow-container">
+                <img id="slider-image" src="photos/Raigad fort p1.jpg" alt="Fort Image">
+            </div>
+            
+            <div class="info">
+                <h2>Raigad Fort</h2>
+                <p>Raigad Fort is one of the most significant forts in Maharashtra, known as the capital of the Maratha Empire under<b> Chhatrapati Shivaji Maharaj</b>.</p>
+                <p>The fort stands as a symbol of Maratha pride and resilience.</p>
+                <li><strong>🛡️ Historical Importance:</strong> The fort was the seat of the Maratha Empire.</li>
+                <li><strong>🏕️ Trekking & Ropeway:</strong> Offers an adventurous trek and a ropeway option.</li>
+                <li><strong>🍃 Best Season to Visit:</strong> Monsoon and winter months (June - February).</li>
+                <li><strong>State:</strong> Maharashtra, India</li>
+                <li><strong>District:</strong> Raigad</li>
+                <li><strong>Nearest City:</strong> Mahad</li>
+                <li><strong>Mountain Range:</strong> Sahyadri Hills</li>
+                <li><strong>Elevation:</strong> 1,356 meters (4,448 feet)</li>
+                <li><strong>Trek Duration (One Way):</strong> ⏳ 1.5–2 hours</li>
+                <li><strong>Total Time (Up & Down):</strong> ⏳ 3–4 hours</li>
+
+                <div class="buttons">
+                    <button class="visit-btn" onclick="openGoogleMaps()">  <i class="fa-solid fa-location-crosshairs"></i>  Visit Now  </button>
+                    <button class="know-more-btn" onclick="openWikipedia()">  View More <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-container">
+            <div class="review-card">
+                <img src="photos/user.jpg" alt="User 1">
+                <h3>Mohit</h3>
+                <div class="stars">★★★★★</div>
+                <p>Raigad Fort is truly majestic. A must-visit for history lovers!</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user1.jpg" alt="User 2">
+                <h3>Siddhant</h3>
+                <div class="stars">★★★★☆</div>
+                <p>Beautiful fort with a lot of history. The ropeway ride is amazing.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 4">
+                <h3>Dnyandip</h3>
+                <div class="stars">★★★★☆</div>
+                <p>The trek is challenging but worth it for the breathtaking views!</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user4.jpg" alt="User 5">
+                <h3>Shubham</h3>    
+                <div class="stars">★★★★★</div>
+                <p>Raigad Fort is historically significant and offers spectacular scenery.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user2.jpg" alt="User 7">
+                <h3>Radhika</h3>
+                <div class="stars">★★★★★</div>
+                <p>Amazing place to visit with family. The fort's history is well-preserved.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 8">
+                <h3>Aarti</h3>
+                <div class="stars">★★★★★</div>
+                <p>The trek was tiring but the view from the top made it all worth it!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const images = [
+                "photos/Raigad fort p1.jpg",   
+                "photos/Raigad fort p2.jpg",
+                "photos/Raigad fort p3.jpg",
+                "photos/Raigad fort p4.jpg",
+                "photos/Raigad fort p5.jpg",
+                "photos/Raigad fort p6.jpg"
+            ];
+
+            let currentIndex = 0;
+            const imgElement = document.getElementById("slider-image");
+
+            if (!imgElement) {
+                console.error("Image element with ID 'slider-image' not found.");
+                return;
+            }
+
+            images.forEach((src) => {
+                const img = new Image();
+                img.src = src;
+            });
+
+            function changeImage() {
+                imgElement.style.transition = "opacity 1s ease-in-out";  
+                imgElement.style.opacity = 0;  
+
+                setTimeout(() => {
+                    currentIndex = (currentIndex + 1) % images.length; 
+                    imgElement.src = images[currentIndex];  
+                    imgElement.style.opacity = 1;  
+                }, 1000);  
+            }
+
+            setInterval(changeImage, 5000);
+        });
+
+        function openGoogleMaps() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    const destination = "18.2335,73.5300";  
+                    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destination}&travelmode=driving`;
+                    window.location.href = googleMapsUrl; 
+                }, function (error) {
+                    alert("Location access denied. Please enable GPS and try again.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function openWikipedia() {
+            window.location.href = "https://en.wikipedia.org/wiki/Raigad_Fort";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purandar Fort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="home.html#forts">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+         
+        <div class="content">
+            <div class="slideshow-container">
+                <img id="slider-image" src="photos/Purandar fort p1.jpg" alt="Fort Image">
+            </div>
+            
+            <div class="info">
+                <h2>Purandar Fort</h2>
+                <p>Purandar Fort is a historically significant fort located in the Pune district of Maharashtra, known for its role in Maratha history.</p>
+                <p>The fort is famous for its connection to Chhatrapati Shivaji Maharaj and the Treaty of Purandar.</p>
+                <li><strong>🛡️ Historical Importance:</strong> The fort played a crucial role in Maratha and Mughal history.</li>
+                <li><strong>🏕️ Trekking & Adventure:</strong> A moderate trek with beautiful landscapes.</li>
+                <li><strong>🍃 Best Season to Visit:</strong> Monsoon and winter months (June - February).</li>
+                <li><strong>State:</strong> Maharashtra, India</li>
+                <li><strong>District:</strong> Pune</li>
+                <li><strong>Nearest City:</strong> Saswad</li>
+                <li><strong>Mountain Range:</strong> Sahyadri Hills</li>
+                <li><strong>Elevation:</strong> 1,472 meters (4,829 feet)</li>
+                <li><strong>Trek Duration (One Way):</strong> ⏳ 1.5–2 hours</li>
+                <li><strong>Total Time (Up & Down):</strong> ⏳ 3–4 hours</li>
+
+                <div class="buttons">
+                    <button class="visit-btn" onclick="openGoogleMaps()">  <i class="fa-solid fa-location-crosshairs"></i>  Visit Now  </button>
+                    <button class="know-more-btn" onclick="openWikipedia()">  View More <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>  
+
+        <div class="review-container">
+            <div class="review-card">
+                <img src="photos/user.jpg" alt="User 1">
+                <h3>Mohit</h3>
+                <div class="stars">★★★★★</div>
+                <p>Purandar Fort is a wonderful trek with rich historical significance!</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user1.jpg" alt="User 2">
+                <h3>Siddhant</h3>
+                <div class="stars">★★★★☆</div>
+                <p>A peaceful and scenic fort with breathtaking views.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 4">
+                <h3>Dnyandip</h3>
+                <div class="stars">★★★★☆</div>
+                <p>A moderate trek with beautiful views and historic structures.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user4.jpg" alt="User 5">
+                <h3>Shubham</h3>    
+                <div class="stars">★★★★★</div>
+                <p>One of the best forts near Pune for a weekend trek.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user2.jpg" alt="User 7">
+                <h3>Radhika</h3>
+                <div class="stars">★★★★★</div>
+                <p>The fort is well-preserved and offers a scenic experience.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="photos/user3.jpg" alt="User 8">
+                <h3>Aarti</h3>
+                <div class="stars">★★★★★</div>
+                <p>Perfect spot for a short trek with historical insights.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const images = [
+                "photos/Purandar fort p1.jpg",
+                "photos/Purandar fort p2.jpg",
+                "photos/Purandar fort p3.jpg",
+                "photos/Purandar fort p4.jpg",
+                "photos/Purandar fort p5.jpg",
+                "photos/Purandar fort p6.jpg"
+            ];
+
+            let currentIndex = 0;
+            const imgElement = document.getElementById("slider-image");
+
+            if (!imgElement) {
+                console.error("Image element with ID 'slider-image' not found.");
+                return;
+            }
+
+            images.forEach((src) => {
+                const img = new Image();
+                img.src = src;
+            });
+
+            function changeImage() {
+                imgElement.style.transition = "opacity 1s ease-in-out";  
+                imgElement.style.opacity = 0;  
+
+                setTimeout(() => {
+                    currentIndex = (currentIndex + 1) % images.length; 
+                    imgElement.src = images[currentIndex];  
+                    imgElement.style.opacity = 1;  
+                }, 1000);  
+            }
+
+            setInterval(changeImage, 5000);
+        });
+
+        function openGoogleMaps() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    const destination = "18.2741,73.9913";  
+                    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destination}&travelmode=driving`;
+                    window.location.href = googleMapsUrl; 
+                }, function (error) {
+                    alert("Location access denied. Please enable GPS and try again.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function openWikipedia() {
+            window.location.href = "https://en.wikipedia.org/wiki/Purandar_fort";
+        }
+    </script>
+</body>
+</html>
