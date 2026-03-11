@@ -1,0 +1,550 @@
+/* Color Palette & Scrollytelling Variables */
+:root {
+    --theme-dark-green: #1C3316;
+    --theme-olive: #3E5128;
+    --theme-brown: #5C4033;
+    --theme-light-brown: #A07855;
+    --theme-beige: #F4EEDC;
+    --theme-stone: #E0D3C1;
+    --theme-dark-text: #2C2C2C;
+    --theme-light-text: #F8F9FA;
+    --theme-accent: #D4A373;
+}
+
+/* Global Reset & Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--theme-beige);
+    color: var(--theme-dark-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.story-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--theme-dark-green);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Base Utility Classes for Storytelling */
+.story-section {
+    padding: 100px 5%;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.story-text {
+    max-width: 800px;
+    font-size: 1.2rem;
+    margin: 0 auto;
+    color: var(--theme-brown);
+}
+
+.story-text p {
+    margin-bottom: 30px;
+}
+
+/* Parallax Hero Sections */
+.hero-scrolly {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+    color: var(--theme-light-text);
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(28, 51, 22, 0.6);
+    /* Dark Green Overlay */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    animation: fadeInDown 1.5s ease-out forwards;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    color: var(--theme-beige);
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: var(--theme-stone);
+    margin-bottom: 40px;
+}
+
+.btn-explore {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background-color: var(--theme-accent);
+    color: var(--theme-dark-green);
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-explore:hover {
+    background-color: var(--theme-beige);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations Triggered by JS */
+.hidden-fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-out;
+}
+
+.hidden-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fort Card Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 50px auto;
+}
+
+.story-card {
+    background: var(--theme-stone);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    display: block;
+}
+
+.story-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.story-card .card-img {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.story-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.story-card:hover img {
+    transform: scale(1.1);
+}
+
+.story-card .card-content {
+    padding: 25px;
+    background: linear-gradient(to top, var(--theme-stone) 0%, transparent 100%);
+}
+
+.story-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+/* Gallery Slider */
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 500px;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(28, 51, 22, 0.7);
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.slider-btn:hover {
+    background: var(--theme-dark-green);
+}
+
+.slider-btn.prev {
+    left: 10px;
+}
+
+.slider-btn.next {
+    right: 10px;
+}
+
+/* Timeline for Trek Journey */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 50px auto;
+    padding-left: 40px;
+    border-left: 4px solid var(--theme-light-brown);
+}
+
+.timeline-step {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 30px;
+}
+
+.timeline-step::before {
+    content: '';
+    position: absolute;
+    left: -48px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--theme-accent);
+    border: 4px solid var(--theme-beige);
+    border-radius: 50%;
+}
+
+.timeline-step h3 {
+    font-size: 1.5rem;
+    color: var(--theme-olive);
+    margin-bottom: 15px;
+}
+
+.timeline-step p {
+    color: var(--theme-brown);
+    font-size: 1.1rem;
+}
+
+/* Keyframes */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    .story-text {
+        font-size: 1rem;
+    }
+
+    .slide {
+        height: 300px;
+    }
+}/* --- Map Story Section Styles --- */
+.story-map-section {
+    background-color: var(--theme-stone);
+    padding: 80px 5%;
+    min-height: auto;
+}
+
+.story-map-section .story-text {
+    background: var(--theme-beige);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.map-container-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 30px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 4px solid var(--theme-olive);
+}
+
+.map-container {
+    width: 100%;
+    height: 450px;
+    background-color: var(--theme-beige);
+    /* Fallback before map loads */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--theme-brown);
+    font-size: 1.2rem;
+}
+
+.map-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-navigate {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background-color: var(--theme-dark-green);
+    color: var(--theme-beige);
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid var(--theme-dark-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.btn-navigate:hover {
+    background-color: transparent;
+    color: var(--theme-dark-green);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .map-container {
+        height: 350px;
+    }
+}
+
+/* --- Interactive 3D Story Section Styles (Sahyadri Cinematic Theme) --- */
+.story-3d-section {
+    background: linear-gradient(180deg, #010507 0%, #0a1a0e 40%, #0c1208 100%);
+    padding: 90px 5% 60px;
+    position: relative;
+    overflow: hidden;
+    color: var(--theme-beige);
+}
+
+/* Subtle star-field texture feel via pseudo-element */
+.story-3d-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 8%,  rgba(255,255,255,0.2)  0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,0.15) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 60%, rgba(255,255,255,0.1)  0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,0.2)  0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.story-3d-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.story-3d-section .story-title {
+    color: #D4A373;
+    font-size: 2.8rem;
+    text-shadow: 0 4px 20px rgba(212, 163, 115, 0.4);
+    margin-bottom: 10px;
+}
+
+.story-3d-section .story-text p {
+    color: #b0b8c0;
+    max-width: 680px;
+    margin: 0 auto 8px;
+    font-size: 1.05rem;
+}
+
+/* Glowing badge divider below title */
+.fort-3d-title-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #D4A373, transparent);
+    margin: 14px auto 28px;
+    border-radius: 2px;
+}
+
+.canvas-3d-wrapper {
+    width: 100%;
+    max-width: 1060px;
+    margin: 30px auto 0 auto;
+    position: relative;
+    border-radius: 18px;
+    box-shadow:
+        0 0  0   1px rgba(212, 163, 115, 0.15),
+        0 25px 60px rgba(0, 0, 0, 0.7),
+        0  5px 15px rgba(0, 0, 0, 0.5);
+    background: #000;
+    overflow: hidden;
+}
+
+.canvas-3d-container {
+    width: 100%;
+    height: 580px;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: grab;
+    display: block;
+}
+
+.canvas-3d-container:active {
+    cursor: grabbing;
+}
+
+.canvas-3d-container canvas {
+    border-radius: 18px !important;
+}
+
+/* Loading overlay */
+.loading-3d-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #D4A373;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    padding: 30px 40px;
+    border-radius: 14px;
+    border: 1px solid rgba(212,163,115,0.25);
+}
+
+.loading-3d-indicator p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+    color: #D4A373;
+}
+
+/* Control hint bar below canvas */
+.controls-hint {
+    text-align: center;
+    color: rgba(255, 220, 160, 0.5);
+    font-size: 0.82rem;
+    margin-top: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.controls-hint span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Scroll-fade animation */
+.story-3d-section.hidden-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.story-3d-section.hidden-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .canvas-3d-container {
+        height: 380px;
+    }
+
+    .story-3d-section .story-title {
+        font-size: 2rem;
+    }
+}
+
+

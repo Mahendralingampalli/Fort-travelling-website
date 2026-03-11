@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/auth.css?v=3">
+    <link rel="stylesheet" href="css/components.css?v=3">
+</head>
+
+<body>
+    <!-- Dynamic Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Left Side Image -->
+            <div class="auth-image" style="background: url('photos/Rajgad%20p4.jpg') center/cover no-repeat;">
+                <div class="auth-image-content">
+                    <h2>Welcome Back</h2>
+                    <p>Log in to uncover Maharashtra’s greatest forts, plan your treks, and explore deep into history.</p>
+                </div>
+            </div>
+
+            <!-- Right Side Form -->
+            <div class="auth-form-panel">
+                <h1>LOGIN</h1>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">Sign In</button>
+
+                    <p id="message"></p>
+
+                    <div class="auth-footer">
+                        Don't have an account? <button type="button" onclick="openSignUp()">Sign Up</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Footer Placeholder -->
+    <div id="footer-placeholder" style="margin-top: 50px;"></div>
+
+    <!-- Core App JS -->
+    <script src="js/app.js?v=3"></script>
+    <script>
+        function openSignUp() {
+            window.location.href = 'registration.html';
+        }
+
+
+        document.getElementById("loginForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let message = document.getElementById("message");
+
+            if (!username || !password) {
+                message.innerText = "Please enter both username and password!";
+                return;
+            }
+
+            try {
+                let response = await fetch("login", {  // âœ… Calls Java Servlet instead of PHP
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+                });
+
+                let result = await response.json();
+
+                if (result.status === "success") {
+                    message.style.color = "green";
+                    message.innerText = "Login successful! Redirecting...";
+
+                    // âœ… Store user session in localStorage
+                    localStorage.setItem("username", username);
+
+                    // Redirect to home.html after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = "home.html";
+                    }, 2000);
+                } else {
+                    message.style.color = "red";
+                    message.innerText = result.message;
+                }
+            } catch (error) {
+                message.innerText = "Server error. Try again!";
+            }
+        });
+
+
+
+
+    </script>
+</body>
+
+</html>
+
+

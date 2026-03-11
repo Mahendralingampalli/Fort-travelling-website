@@ -1,0 +1,23 @@
+# Git Ignore file for Fort Explorer
+# Ignore large video/media files that exceed GitHub's 100MB limit
+webapp/video/
+webapp/models/
+
+# Python temp scripts
+bust_cache.py
+bust_js_cache.py
+patch_html_3d_sections.py
+update_3d_html.py
+fix_css.py
+update_forts.py
+replace_maps.py
+
+# Build artifacts
+webapp/WEB-INF/classes/
+sources.txt
+
+# IDE/OS files
+.vscode/settings.json
+*.class
+Thumbs.db
+.DS_Store

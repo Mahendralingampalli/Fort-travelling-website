@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 40px 20px;
+    margin-top: 60px;
+    /* Accounts for fixed navbar */
+}
+
+.auth-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    height: 600px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Left Image Panel */
+.auth-image {
+    flex: 1;
+    position: relative;
+    background: url('../photos/Rajgad\ p4.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+    color: white;
+}
+
+.auth-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.8));
+    z-index: 1;
+}
+
+.auth-image-content {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-image-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.auth-image-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+/* Right Form Panel */
+.auth-form-panel {
+    flex: 1;
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+}
+
+.auth-form-panel h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: 600;
+    position: relative;
+}
+
+.auth-form-panel h1::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 50px;
+    height: 4px;
+    background-color: #2193b0;
+    border-radius: 2px;
+}
+
+.auth-form-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    padding: 14px 16px;
+    border: 1.5px solid #eee;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fdfdfd;
+    color: #333;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #2193b0;
+    box-shadow: 0 0 0 4px rgba(33, 147, 176, 0.1);
+    background: #fff;
+}
+
+.auth-button {
+    background: #2193b0;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.auth-button:hover {
+    background: #197b95;
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 15px rgba(33, 147, 176, 0.3);
+}
+
+.auth-button:active {
+    transform: translateY(0);
+}
+
+.auth-footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+
+.auth-footer a,
+.auth-footer button {
+    color: #2193b0;
+    font-weight: 600;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.auth-footer a:hover,
+.auth-footer button:hover {
+    color: #197b95;
+    text-decoration: underline;
+}
+
+#message {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+    .auth-wrapper {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .auth-image {
+        padding: 50px 30px;
+        min-height: 200px;
+    }
+
+    .auth-form-panel {
+        padding: 40px 30px;
+    }
+}

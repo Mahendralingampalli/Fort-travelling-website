@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="css/auth.css?v=3">
+    <link rel="stylesheet" href="css/components.css?v=3">
+</head>
+
+<body>
+    <!-- Dynamic Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <div class="auth-container">
+        <div class="auth-wrapper" style="height: 680px;">
+            <!-- Left Side Image -->
+            <div class="auth-image" style="background: url('photos/Shivneri%20p5.jpg') center/cover no-repeat;">
+                <div class="auth-image-content">
+                    <h2>Join the Adventure</h2>
+                    <p>Create an account to track your fort visits, plan treks, and become part of Maharashtra’s history.</p>
+                </div>
+            </div>
+
+            <!-- Right Side Form -->
+            <div class="auth-form-panel">
+                <h1>REGISTER</h1>
+                <form id="registerForm" action="register" method="post">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Create Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">Sign Up</button>
+
+                    <p id="message"></p>
+
+                    <div class="auth-footer" style="margin-top: 10px;">
+                        Already have an account? <button type="button" onclick="redirectToLogin()">Log In</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Footer Placeholder -->
+    <div id="footer-placeholder" style="margin-top: 50px;"></div>
+
+    <!-- Core App JS -->
+    <script src="js/app.js?v=3"></script>
+    <script>
+        function redirectToLogin() {
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("registerForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let confirmPassword = document.getElementById("confirmPassword").value.trim();
+            let message = document.getElementById("message");
+
+            if (password !== confirmPassword) {
+                message.style.color = "red";
+                message.innerText = "Passwords do not match!";
+                return;
+            }
+
+            try {
+                let response = await fetch("register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+                });
+
+                let result = await response.json();
+
+                if (result.status === "success") {
+                    message.style.color = "green";
+                    message.innerText = "Registration successful! Redirecting to login...";
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 2000);
+                } else {
+                    message.style.color = "red";
+                    message.innerText = result.message;
+                }
+            } catch (error) {
+                message.style.color = "red";
+                message.innerText = "Server error. Try again!";
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harishchandragad Fort - Fort Explorer</title>
+    <link rel="stylesheet" href="css/home.css?v=4">
+    <link rel="stylesheet" href="css/story-theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Dynamic Header Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <!-- Navigation Back -->
+    <a href="home.html#forts" style="position: fixed; top: 20px; left: 20px; z-index: 1000; background: rgba(0,0,0,0.5); color: white; padding: 10px 15px; border-radius: 5px; font-size: 1.5rem;">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero-scrolly" style="background-image: url('photos/Harishchandragad Fort p1.jpg');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Harishchandragad Fort</h1>
+            <p>Explore the history and trek journey</p>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="story-section hidden-fade">
+        <h2 class="story-title" style="font-size: 2.5rem; margin-bottom: 20px;">The History</h2>
+        <div class="story-text">
+            <p>Harishchandragad Fort is one of the most challenging and scenic trekking destinations in Maharashtra, known for its breathtaking views and historical significance.</p><p>The fort is famous for the Konkankada cliff, Kedareshwar Cave, and Taramati Peak.</p><p>Harishchandragad Fort offers one of the best trekking experiences with stunning views!</p>
+        </div>
+    </section>
+
+    <!-- Travel Info Section -->
+    <section class="story-section hidden-fade" style="background-color: var(--theme-stone);">
+        <h2 class="story-title" style="font-size: 2.5rem; margin-bottom: 20px;">Travel & Trek Info</h2>
+        <div class="story-text" style="text-align: left; background: var(--theme-beige); padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <ul style="list-style: none;">
+                <li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>🛡️ Historical Importance:</strong> The fort has ancient caves and temples dating back to the 6th century.</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>🏕️ Trekking & Adventure:</strong> A thrilling and difficult trek with mesmerizing landscapes.</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>🍃 Best Season to Visit:</strong> Monsoon and winter months (June - February).</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>State:</strong> Maharashtra, India</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>District:</strong> Ahmednagar</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>Nearest City:</strong> Malshej Ghat</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>Mountain Range:</strong> Sahyadri Hills</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>Elevation:</strong> 1,424 meters (4,672 feet)</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>Trek Duration (One Way):</strong> ⏳ 3–4 hours</li><li style='margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--theme-stone); padding-bottom: 5px;'><strong>Total Time (Up & Down):</strong> ⏳ 7–8 hours</li>
+            </ul>
+        </div>
+    </section>
+
+    
+    <!-- Map Story Section -->
+    <section class="story-section story-map-section hidden-fade">
+        <h2 class="story-title" style="font-size: 2.5rem; margin-bottom: 20px;">Journey to Harishchandragad</h2>
+        <div class="story-text">
+            <p>From your current location, begin your journey through the Sahyadri mountains (or coastal routes) to reach this historic fortress. The path awaits.</p>
+        </div>
+        
+        <div class="map-container-wrapper hidden-fade">
+            <div class="map-container"
+                 id="story-map"
+                 data-lat="19.3916"
+                 data-lng="73.7775"
+                 data-title="Harishchandragad Fort">
+                 Loading Adventure Map...
+            </div>
+        </div>
+
+        <div class="map-actions hidden-fade">
+            <a href="#" class="btn-navigate" id="open-maps-btn" target="_blank">
+                <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
+            </a>
+        </div>
+    </section>
+
+    
+    <!-- Interactive 3D Section -->
+    <section class="story-section story-3d-section hidden-fade">
+        <h2 class="story-title">Explore Harishchandragad in 3D</h2>
+        <div class="fort-3d-title-divider"></div>
+        <div class="story-text">
+            <p>One of the most ancient forts in the Sahyadri range, Harishchandragad stands tall with its Konkan Kada cliff—a sheer 600-metre drop that takes your breath away. Explore its cave temples, rock-cut ponds, and legendary Hemadpanthi architecture in 3D before you make the trek.</p>
+            <p style="font-size:0.9rem; color:rgba(255,220,150,0.6); margin-top:8px; letter-spacing:0.5px;">— Drag to rotate &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Touch to explore</p>
+        </div>
+        
+        <div class="canvas-3d-wrapper">
+            <div class="canvas-3d-container" data-model="models/harishchandragad.glb">
+                <!-- Three.js Canvas Injected Here -->
+            </div>
+            <p class="controls-hint">
+                <span><i class="fa-solid fa-hand-pointer"></i> Drag to Rotate</span>
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Scroll to Zoom</span>
+                <span><i class="fa-solid fa-mobile-screen"></i> Touch to Explore</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="story-section hidden-fade">
+        <h2 class="story-title" style="font-size: 2.5rem; margin-bottom: 20px;">Fort Gallery</h2>
+        <div class="slider-wrapper">
+            <div class="slider-track">
+                <div class="slide"><img src="photos/Harishchandragad Fort p1.jpg" alt="Harishchandragad Fort Image"></div><div class="slide"><img src="photos/Harishchandragad Fort p2.jpg" alt="Harishchandragad Fort Image"></div><div class="slide"><img src="photos/Harishchandragad Fort p3.jpg" alt="Harishchandragad Fort Image"></div><div class="slide"><img src="photos/Harishchandragad Fort p4.jpg" alt="Harishchandragad Fort Image"></div><div class="slide"><img src="photos/Harishchandragad Fort p5.jpg" alt="Harishchandragad Fort Image"></div><div class="slide"><img src="photos/Harishchandragad Fort p6.jpg" alt="Harishchandragad Fort Image"></div>
+            </div>
+            <button class="slider-btn prev">&#10094;</button>
+            <button class="slider-btn next">&#10095;</button>
+        </div>
+    </section>
+    
+    <!-- End Section -->
+    <section class="story-section hidden-fade" style="min-height: 30vh; background-color: var(--theme-dark-green); color: var(--theme-beige);">
+        <h2 class="story-title" style="color: var(--theme-accent); font-size: 2.5rem; margin-bottom: 20px;">Ready for more?</h2>
+        <a href="home.html#forts" class="btn-explore" style="background-color: var(--theme-beige); color: var(--theme-dark-green);">Explore Another Fort</a>
+    </section>
+
+    <!-- Dynamic Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/story-animations.js"></script>
+
+    
+
+    <!-- Leaflet JS setup for Free Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/story-map.js"></script>
+
+    <!-- Three.js for 3D Storytelling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="js/3d-explorer.js?v=5"></script>
+
+</body>
+
+</html>
